@@ -31,3 +31,11 @@ To add a tool, append an object to the appropriate `tools` array:
 Use absolute HTTPS links. An omitted tool icon uses a generic pixel-art emblem; an omitted contact icon uses the globe. Existing icons are keyed in [`site/illustrations.mjs`](../site/illustrations.mjs). Each skill needs a unique lowercase `id`; its `tone` selects one of the existing skill illustrations and accent colors.
 
 The build validates the JSON before updating the output. If it fails, read the reported field, fix the JSON, and run it again.
+
+## Publish with GitHub Pages
+
+After approving publication, select **GitHub Actions** under **Settings → Pages → Build and deployment → Source** in the target repository. Use the [GitHub Pages workflow](../.github/workflows/pages.yml) on `main`.
+
+A pull request that changes the JSON, generator, or site assets tests and builds the site without publishing. Once the changes land on `main`, the workflow rebuilds and publishes only `dist/`. You can also run **GitHub Pages** manually from the Actions tab on `main`.
+
+For future content updates, edit `data/profile.json` in GitHub and merge the change to `main`. Do not commit generated files; they are ignored in `dist/`. The Actions run links to the live URL after a successful deployment.
