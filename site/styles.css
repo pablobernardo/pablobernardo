@@ -234,6 +234,8 @@ a:hover { text-decoration-thickness: .14em; }
 .foot { display: grid; gap: .85rem; margin-block-start: 1.75rem; padding-block: 1.15rem 1.7rem; border-top: 1px solid var(--edge); text-align: center; }
 .foot-note { display: flex; align-items: center; gap: .45rem; max-width: 100%; margin: 0 auto; color: var(--muted); font-size: .875rem; }
 .foot-note svg { flex: 0 0 auto; width: 1.05rem; height: 1.05rem; color: var(--yellow); }
+.foot-credit { margin: 0; color: var(--muted); font-size: .8125rem; }
+.foot-credit a { color: #e9a1bd; }
 .contact-list { display: flex; justify-content: center; flex-wrap: wrap; gap: .45rem; width: fit-content; max-width: 100%; list-style: none; margin: 0 auto; padding: .45rem .5rem .55rem; border: 1px solid #554371; background: #171228; box-shadow: .15rem .15rem 0 #070711; }
 .contact-list li { --key-color: var(--cyan); --key-base: #171228; display: grid; place-items: center; width: 2.15rem; height: 2.15rem; border: 1px solid color-mix(in srgb, var(--key-color) 45%, #27213b); border-block-end: 2px solid var(--key-color); background: color-mix(in srgb, var(--key-color) 12%, var(--key-base)); color: var(--key-color); box-shadow: 0 2px 0 #080711; }
 .contact-list [data-contact="github"] { --key-color: #f3efe3; --key-base: #08090c; } /* GitHub */

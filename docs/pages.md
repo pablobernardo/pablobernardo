@@ -8,7 +8,7 @@ node scripts/build-pages.mjs
 python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
 ```
 
-Open [the local preview](http://127.0.0.1:4173/). After an edit, run the build again and refresh the browser. The generated HTML, CSS, and JavaScript go in `dist/`; edit the source files, not the output.
+Open [the local preview](http://127.0.0.1:4173/). After an edit, run the build again and refresh the browser. The generated HTML, CSS, JavaScript, and favicon go in `dist/`; edit the source files, not the output. The favicon artwork is in [`site/favicon.svg`](../site/favicon.svg).
 
 ## What to edit
 
@@ -18,6 +18,7 @@ Open [the local preview](http://127.0.0.1:4173/). After an edit, run the build a
 | `labels` and `workflow` | Navigation, visible labels, and the wording of the workflow. |
 | `skills` | Skill order, card summaries, descriptions, and grouped tool links. |
 | `contacts` | Footer order, accessible link labels, and destinations. |
+| `footerCredit` | Optional credit below the contact keys: icon, text, link label, and HTTPS URL. Remove the object to hide the credit. |
 
 To add a tool, append an object to the appropriate `tools` array:
 
@@ -38,4 +39,4 @@ After approving publication, select **GitHub Actions** under **Settings → Page
 
 A pull request that changes the JSON, generator, or site assets tests and builds the site without publishing. Once the changes land on `main`, the workflow rebuilds and publishes only `dist/`. You can also run **GitHub Pages** manually from the Actions tab on `main`.
 
-For future content updates, edit `data/profile.json` in GitHub and merge the change to `main`. Do not commit generated files; they are ignored in `dist/`. The Actions run links to the live URL after a successful deployment.
+For future content updates, edit `data/profile.json` in GitHub and merge the change to `main`. Do not commit generated files; the root `.gitignore` excludes `dist/`. The Actions run links to the live URL after a successful deployment.

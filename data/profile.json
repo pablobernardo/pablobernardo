@@ -8,7 +8,7 @@
     "mark": "PB",
     "player": "Player 01",
     "role": "Web backend developer",
-    "intro": "I work on the server side of web applications. I write scripts for repetitive tasks and use automated checks to catch problems before changes ship."
+    "intro": "Building server-side applications, automating repetitive work, and wrangling infrastructure. Turning ideas into tested changes, with AI as a sounding board."
   },
   "labels": {
     "skip": "Skip to content",
@@ -23,6 +23,12 @@
     "close": "Close details",
     "contactNote": "Find me at the links below.",
     "contactChannels": "Contact channels"
+  },
+  "footerCredit": {
+    "icon": "🌹",
+    "text": "Site built with",
+    "linkText": "Gentle AI",
+    "url": "https://github.com/Gentleman-Programming/gentle-ai"
   },
   "workflow": {
     "description": "Development workflow: Start with an idea and discuss it with AI. Build and test in a loop. To rethink the approach, return to the discussion. When the result is ready, enjoy it.",

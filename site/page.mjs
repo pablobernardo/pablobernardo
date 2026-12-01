@@ -115,6 +115,12 @@ function renderContact(value, index) {
   return `<li data-contact="${icon}" title="${label}"><a href="${link(contact.url, `${field}.url`)}">${illustration}<span class="sr-only">${label}</span></a></li>`;
 }
 
+function renderFooterCredit(value) {
+  const credit = record(value, 'footerCredit');
+  const { icon, text: creditText, linkText } = copy(credit, 'footerCredit', ['icon', 'text', 'linkText']);
+  return `<p class="foot-credit"><span aria-hidden="true">${icon}</span> ${creditText} <a href="${link(credit.url, 'footerCredit.url')}">${linkText}</a></p>`;
+}
+
 function renderWorkflow(value) {
   const workflow = record(value, 'workflow');
   const label = copy(workflow, 'workflow', ['description', 'idea', 'build', 'test', 'rethink', 'enjoy']);
@@ -148,6 +154,7 @@ export function renderPage(value) {
   const ids = new Set();
   const skills = list(data.skills, 'skills').map((skill, i) => renderSkill(skill, i, ids, labels));
   const contacts = list(data.contacts, 'contacts').map(renderContact);
+  const footerCredit = data.footerCredit === undefined ? '' : renderFooterCredit(data.footerCredit);
   const roleSteps = Array.from(data.profile.role).length;
 
   return `<!doctype html>
@@ -157,6 +164,7 @@ export function renderPage(value) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${profile.intro}">
   <title>${profile.name} — ${profile.role}</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="./styles.css">
   <script src="./interactions.js" defer></script>
 </head>
@@ -195,7 +203,7 @@ export function renderPage(value) {
     <p class="foot-note">${artwork.note}<span>${labels.contactNote}</span></p>
     <ul class="contact-list" role="list" aria-label="${labels.contactChannels}">
       ${contacts.join('\n      ')}
-    </ul>
+    </ul>${footerCredit ? `\n    ${footerCredit}` : ''}
   </footer>
 </body>
 </html>

@@ -32,10 +32,11 @@ test('builds a static, self-contained Neon Arcade page from the selected profile
   const profile = JSON.parse(await readFile(join(dir, 'data/profile.json'), 'utf8'));
 
   assert.match(html, /^<!doctype html>/);
+  assert.match(html, /<link rel="icon" type="image\/svg\+xml" href="\.\/favicon\.svg">/);
   assert.match(html, /<link rel="stylesheet" href="\.\/styles\.css">/);
   assert.match(html, /<script src="\.\/interactions\.js" defer><\/script>/);
   assert.doesNotMatch(html, /\bsrc="https?:/);
-  for (const file of ['styles.css', 'interactions.js']) {
+  for (const file of ['styles.css', 'interactions.js', 'favicon.svg']) {
     assert.equal(await readFile(join(dir, 'dist', file), 'utf8'), await readFile(join(dir, 'site', file), 'utf8'));
   }
   assert.equal((html.match(/class="skill-trigger"/g) ?? []).length, profile.skills.length);
@@ -50,6 +51,14 @@ test('builds a static, self-contained Neon Arcade page from the selected profile
   }
   assert.equal((html.match(/<li data-contact=/g) ?? []).length, profile.contacts.length);
   for (const { url } of profile.contacts) assert.ok(html.includes(href(url)), url);
+
+  const trayEnd = html.indexOf('</ul>', html.indexOf('<ul class="contact-list"'));
+  const footerTail = html.slice(trayEnd, html.indexOf('</footer>', trayEnd));
+  if (profile.footerCredit) {
+    assert.ok(footerTail.includes('class="foot-credit"') && footerTail.includes(href(profile.footerCredit.url)));
+  } else {
+    assert.ok(!footerTail.includes('class="foot-credit"'));
+  }
 });
 
 test('editing only the JSON regenerates the copy, ordering, and links without injecting markup', async (t) => {
@@ -66,6 +75,9 @@ test('editing only the JSON regenerates the copy, ordering, and links without in
   profile.skills[0].description = 'Reviewing the new changes.';
   profile.skills[0].groups[0].tools.push({ name: 'Documentation', url: 'https://example.com/tool?first=1&second=2' });
   profile.contacts[0].url = 'https://example.com/';
+  profile.footerCredit = {
+    icon: '★', text: 'Built with <care>', linkText: 'Build tools', url: 'https://example.com/credit?x=1&y=2',
+  };
   await writeFile(config, JSON.stringify(profile));
   assertBuilt(build(dir));
   const after = await readFile(output, 'utf8');
@@ -75,6 +87,7 @@ test('editing only the JSON regenerates the copy, ordering, and links without in
   assert.ok(after.includes('Reviewing the new changes.'));
   assert.ok(after.includes('href="https://example.com/tool?first=1&amp;second=2"'));
   assert.ok(after.includes('href="https://example.com/"'));
+  assert.ok(after.includes('<p class="foot-credit"><span aria-hidden="true">★</span> Built with &lt;care&gt; <a href="https://example.com/credit?x=1&amp;y=2">Build tools</a></p>'), 'Footer credit should be regenerated from the JSON');
   assert.deepEqual([...after.matchAll(/aria-controls="([^"\n]+)-detail"/g)].map(([, id]) => id), profile.skills.map(({ id }) => id));
   assertBuilt(build(dir));
   assert.equal(await readFile(output, 'utf8'), after);
